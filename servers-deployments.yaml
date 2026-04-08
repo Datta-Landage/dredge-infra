@@ -1,0 +1,156 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-server-production
+  namespace: dredge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      serviceAccountName: dredge-sa
+      containers:
+        - name: gateway
+          image: registry.digitalocean.com/dredge/gateway-server-production:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: dredge-secrets
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 700m
+              memory: 768Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csv-pipeline-production
+  namespace: dredge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: csv-pipeline
+  template:
+    metadata:
+      labels:
+        app: csv-pipeline
+    spec:
+      serviceAccountName: dredge-sa
+      containers:
+        - name: worker
+          image: registry.digitalocean.com/dredge/csv-pipeline-production:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: dredge-secrets
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 700m
+              memory: 768Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-pipeline-production
+  namespace: dredge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-pipeline
+  template:
+    metadata:
+      labels:
+        app: image-pipeline
+    spec:
+      serviceAccountName: dredge-sa
+      containers:
+        - name: worker
+          image: registry.digitalocean.com/dredge/image-pipeline-production:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: dredge-secrets
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 700m
+              memory: 768Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pdf-pipeline-production
+  namespace: dredge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pdf-pipeline
+  template:
+    metadata:
+      labels:
+        app: pdf-pipeline
+    spec:
+      serviceAccountName: dredge-sa
+      containers:
+        - name: worker
+          image: registry.digitalocean.com/dredge/pdf-pipeline-production:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: dredge-secrets
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 700m
+              memory: 768Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unified-processor-production
+  namespace: dredge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unified-processor
+  template:
+    metadata:
+      labels:
+        app: unified-processor
+    spec:
+      serviceAccountName: dredge-sa
+      containers:
+        - name: worker
+          image: registry.digitalocean.com/dredge/unified-processor-production:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: dredge-secrets
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 700m
+              memory: 768Mi

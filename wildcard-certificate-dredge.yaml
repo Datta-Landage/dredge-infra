@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-dredge
+  namespace: dredge
+spec:
+  secretName: wildcard-dredge-tls-secret
+  issuerRef:
+    name: letsencrypt-nginx
+    kind: Issuer
+  commonName: delhidoge.com
+  dnsNames:
+    - delhidoge.com
+    - "*.delhidoge.com"
